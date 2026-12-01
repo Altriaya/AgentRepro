@@ -28,6 +28,7 @@
     "schemas/event.schema.json",
     "schemas/run.schema.json",
     "README.md",
+    "README.zh-CN.md",
     "THIRD_PARTY_NOTICES.md"
   ],
   "dependencies": {
