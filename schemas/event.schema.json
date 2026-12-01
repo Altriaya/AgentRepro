@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^E[0-9]{4}$"
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "atMs": {
+      "type": "number",
+      "minimum": 0
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "authorized",
+        "process_started",
+        "process_spawn_failed",
+        "stream_bytes",
+        "message_sent",
+        "message_received",
+        "stdout_invalid",
+        "stdout_incomplete",
+        "unsupported_protocol",
+        "protocol_established",
+        "discovery_succeeded",
+        "operation_failed",
+        "deadline_exceeded",
+        "cancelled",
+        "collection_limit",
+        "process_exited",
+        "cleanup_completed",
+        "cleanup_failed"
+      ]
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "policy",
+        "launch",
+        "protocol",
+        "discovery",
+        "cleanup"
+      ]
+    },
+    "redaction": {
+      "type": "string",
+      "const": "metadata_only"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "client_to_server",
+            "server_to_client",
+            "none"
+          ]
+        },
+        "stream": {
+          "type": "string",
+          "enum": [
+            "stdout",
+            "stderr"
+          ]
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "initialize",
+            "notifications/initialized",
+            "logging/setLevel",
+            "tools/list",
+            "ping",
+            "other"
+          ]
+        },
+        "requestId": {
+          "type": "string",
+          "pattern": "^request-[1-9][0-9]{0,5}$"
+        },
+        "messageKind": {
+          "type": "string",
+          "enum": [
+            "request",
+            "notification",
+            "response",
+            "error"
+          ]
+        },
+        "errorCode": {
+          "type": "integer",
+          "minimum": -2147483648,
+          "maximum": 2147483647
+        },
+        "reason": {
+          "type": "string",
+          "enum": [
+            "invalid_json",
+            "invalid_message",
+            "invalid_utf8",
+            "missing_newline",
+            "output_bytes",
+            "line_bytes",
+            "event_count",
+            "sdk_rejected",
+            "stream_io",
+            "ENOENT",
+            "EACCES",
+            "ENOTDIR",
+            "other"
+          ]
+        },
+        "exitCode": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
+        "protocolVersion": {
+          "type": "string",
+          "const": "2025-11-25"
+        },
+        "toolCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "processStarts": {
+          "type": "number",
+          "const": 1
+        },
+        "toolCalls": {
+          "type": "number",
+          "const": 0
+        },
+        "budgetReason": {
+          "type": "string",
+          "enum": [
+            "runUnits",
+            "processStarts",
+            "toolCalls",
+            "rpcRequests",
+            "controlMessages",
+            "serverRequests",
+            "outputBytes",
+            "events",
+            "artifactsBytes",
+            "unitTimeMs",
+            "concurrency",
+            "lineBytes",
+            "wallTime",
+            "phase"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "sessionId",
+    "atMs",
+    "type",
+    "stage",
+    "redaction",
+    "data"
+  ],
+  "additionalProperties": false
+}

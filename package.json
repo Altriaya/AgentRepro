@@ -1,0 +1,48 @@
+{
+  "name": "agentrepro",
+  "version": "0.1.0-dev.0",
+  "private": true,
+  "description": "Turn MCP failures into reproducible bug reports.",
+  "type": "module",
+  "bin": {
+    "agentrepro": "dist/src/cli/main.js",
+    "arpro": "dist/src/cli/main.js"
+  },
+  "engines": {
+    "node": ">=22.20.0 <23"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "schemas": "npm run build && node scripts/schemas.mjs",
+    "test": "npm run build && node --test dist/tests/*.test.js",
+    "demo": "npm run build && node dist/src/cli/main.js demo --case stdout-noise",
+    "start": "node dist/src/cli/main.js"
+  },
+  "files": [
+    "dist/src",
+    "fixtures/mcp-server.mjs",
+    "examples/healthy.case.json",
+    "examples/codex-scan.toml",
+    "schemas/case.schema.json",
+    "schemas/event.schema.json",
+    "schemas/run.schema.json",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "smol-toml": "1.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  },
+  "license": "MIT",
+  "bundleDependencies": [
+    "@modelcontextprotocol/sdk",
+    "smol-toml",
+    "zod"
+  ]
+}

@@ -1,0 +1,10 @@
+#!/usr/bin/env node
+import { existsSync } from "node:fs";
+
+const cli = new URL("./dist/src/cli/main.js", import.meta.url);
+if (existsSync(cli)) {
+  await import(cli.href);
+} else {
+  process.stderr.write("AgentRepro: Run npm run build in the project directory to compile the CLI.\n");
+  process.exitCode = 64;
+}

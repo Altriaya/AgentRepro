@@ -1,0 +1,12 @@
+node_modules/
+dist/
+runs/
+*.tgz
+.env
+.env.*
+!.env.example
+.DS_Store
+coverage/
+
+.agentrepro/
+papers/

@@ -1,0 +1,681 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1"
+    },
+    "toolVersion": {
+      "type": "string",
+      "const": "0.1.0-dev.0"
+    },
+    "sessionId": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "scope": {
+      "type": "string",
+      "const": "harness_execution"
+    },
+    "configurationFidelity": {
+      "type": "string",
+      "const": "explicit_target_only"
+    },
+    "protocolVersion": {
+      "type": "string",
+      "const": "2025-11-25"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "healthy",
+        "failed",
+        "inconclusive",
+        "cancelled"
+      ]
+    },
+    "events": {
+      "maxItems": 2048,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^E[0-9]{4}$"
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "atMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "authorized",
+              "process_started",
+              "process_spawn_failed",
+              "stream_bytes",
+              "message_sent",
+              "message_received",
+              "stdout_invalid",
+              "stdout_incomplete",
+              "unsupported_protocol",
+              "protocol_established",
+              "discovery_succeeded",
+              "operation_failed",
+              "deadline_exceeded",
+              "cancelled",
+              "collection_limit",
+              "process_exited",
+              "cleanup_completed",
+              "cleanup_failed"
+            ]
+          },
+          "stage": {
+            "type": "string",
+            "enum": [
+              "policy",
+              "launch",
+              "protocol",
+              "discovery",
+              "cleanup"
+            ]
+          },
+          "redaction": {
+            "type": "string",
+            "const": "metadata_only"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "client_to_server",
+                  "server_to_client",
+                  "none"
+                ]
+              },
+              "stream": {
+                "type": "string",
+                "enum": [
+                  "stdout",
+                  "stderr"
+                ]
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "method": {
+                "type": "string",
+                "enum": [
+                  "initialize",
+                  "notifications/initialized",
+                  "logging/setLevel",
+                  "tools/list",
+                  "ping",
+                  "other"
+                ]
+              },
+              "requestId": {
+                "type": "string",
+                "pattern": "^request-[1-9][0-9]{0,5}$"
+              },
+              "messageKind": {
+                "type": "string",
+                "enum": [
+                  "request",
+                  "notification",
+                  "response",
+                  "error"
+                ]
+              },
+              "errorCode": {
+                "type": "integer",
+                "minimum": -2147483648,
+                "maximum": 2147483647
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "invalid_json",
+                  "invalid_message",
+                  "invalid_utf8",
+                  "missing_newline",
+                  "output_bytes",
+                  "line_bytes",
+                  "event_count",
+                  "sdk_rejected",
+                  "stream_io",
+                  "ENOENT",
+                  "EACCES",
+                  "ENOTDIR",
+                  "other"
+                ]
+              },
+              "exitCode": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 2147483647
+              },
+              "protocolVersion": {
+                "type": "string",
+                "const": "2025-11-25"
+              },
+              "toolCount": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "processStarts": {
+                "type": "number",
+                "const": 1
+              },
+              "toolCalls": {
+                "type": "number",
+                "const": 0
+              },
+              "budgetReason": {
+                "type": "string",
+                "enum": [
+                  "runUnits",
+                  "processStarts",
+                  "toolCalls",
+                  "rpcRequests",
+                  "controlMessages",
+                  "serverRequests",
+                  "outputBytes",
+                  "events",
+                  "artifactsBytes",
+                  "unitTimeMs",
+                  "concurrency",
+                  "lineBytes",
+                  "wallTime",
+                  "phase"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "sessionId",
+          "atMs",
+          "type",
+          "stage",
+          "redaction",
+          "data"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "maxItems": 20,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^F[1-9][0-9]*$"
+          },
+          "ruleId": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "ruleVersion": {
+            "type": "string",
+            "const": "1"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "launch",
+              "protocol",
+              "discovery",
+              "timing",
+              "collection",
+              "cleanup"
+            ]
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "confirmed",
+              "supported",
+              "inconclusive"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "evidenceIds": {
+            "maxItems": 2048,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^E[0-9]{4}$"
+            }
+          },
+          "limitations": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          },
+          "suggestedExperiments": {
+            "maxItems": 10,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 1000
+            }
+          }
+        },
+        "required": [
+          "id",
+          "ruleId",
+          "ruleVersion",
+          "category",
+          "verdict",
+          "summary",
+          "evidenceIds",
+          "limitations",
+          "suggestedExperiments"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limits": {
+      "type": "object",
+      "properties": {
+        "maxWallTimeMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxOutputBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxLineBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "maxEvents": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "maxWallTimeMs",
+        "maxOutputBytes",
+        "maxLineBytes",
+        "maxEvents"
+      ],
+      "additionalProperties": false
+    },
+    "missingNodeEntrypointIndex": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "filesystemDirectories": {
+      "type": "object",
+      "properties": {
+        "total": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "issues": {
+          "maxItems": 128,
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 127
+              },
+              "reason": {
+                "type": "string",
+                "enum": [
+                  "missing",
+                  "not-directory",
+                  "permission",
+                  "unresolved",
+                  "unverified"
+                ]
+              }
+            },
+            "required": [
+              "index",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "total",
+        "issues"
+      ],
+      "additionalProperties": false
+    },
+    "budget": {
+      "type": "object",
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "const": "agentrepro.budget.v1"
+        },
+        "phase": {
+          "type": "string",
+          "enum": [
+            "execution",
+            "cleanup",
+            "complete",
+            "closed"
+          ]
+        },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "maxProcessStarts": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxToolCalls": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxRpcRequests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxControlMessages": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxServerRequests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxConcurrency": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxOutputBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxLineBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxEvents": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxArtifactsBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "maxWallTimeMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "cleanupAllowanceMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "maxProcessStarts",
+            "maxToolCalls",
+            "maxRpcRequests",
+            "maxControlMessages",
+            "maxServerRequests",
+            "maxConcurrency",
+            "maxOutputBytes",
+            "maxLineBytes",
+            "maxEvents",
+            "maxArtifactsBytes",
+            "maxWallTimeMs",
+            "cleanupAllowanceMs"
+          ],
+          "additionalProperties": false
+        },
+        "used": {
+          "type": "object",
+          "properties": {
+            "runUnits": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "processStarts": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "toolCalls": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "rpcRequests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "controlMessages": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "serverRequests": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "outputBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "events": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "artifactsBytes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "unitTimeMs": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "runUnits",
+            "processStarts",
+            "toolCalls",
+            "rpcRequests",
+            "controlMessages",
+            "serverRequests",
+            "outputBytes",
+            "events",
+            "artifactsBytes",
+            "unitTimeMs"
+          ],
+          "additionalProperties": false
+        },
+        "processStartsSucceeded": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "rpcRequestsWritten": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "toolCallsWritten": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "peakConcurrency": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "observedOutputBytes": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "executionMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "cleanupMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "totalMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "denied": {
+          "maxItems": 14,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "runUnits",
+              "processStarts",
+              "toolCalls",
+              "rpcRequests",
+              "controlMessages",
+              "serverRequests",
+              "outputBytes",
+              "events",
+              "artifactsBytes",
+              "unitTimeMs",
+              "concurrency",
+              "lineBytes",
+              "wallTime",
+              "phase"
+            ]
+          }
+        }
+      },
+      "required": [
+        "schemaVersion",
+        "phase",
+        "limits",
+        "used",
+        "processStartsSucceeded",
+        "rpcRequestsWritten",
+        "toolCallsWritten",
+        "peakConcurrency",
+        "observedOutputBytes",
+        "executionMs",
+        "cleanupMs",
+        "totalMs",
+        "denied"
+      ],
+      "additionalProperties": false
+    },
+    "isolation": {
+      "type": "string",
+      "enum": [
+        "none",
+        "container_candidate"
+      ]
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "platform": {
+          "type": "string",
+          "enum": [
+            "darwin",
+            "linux",
+            "other"
+          ]
+        },
+        "architecture": {
+          "type": "string",
+          "enum": [
+            "arm64",
+            "x64",
+            "other"
+          ]
+        },
+        "nodeMajor": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "platform",
+        "architecture",
+        "nodeMajor"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "toolVersion",
+    "sessionId",
+    "scope",
+    "configurationFidelity",
+    "protocolVersion",
+    "outcome",
+    "events",
+    "findings",
+    "limits"
+  ],
+  "additionalProperties": false
+}

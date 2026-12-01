@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1"
+    },
+    "transport": {
+      "type": "string",
+      "const": "stdio"
+    },
+    "protocolVersion": {
+      "type": "string",
+      "const": "2025-11-25"
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "command": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "pattern": "^[^\\0]+$"
+        },
+        "args": {
+          "default": [],
+          "maxItems": 128,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 8192,
+            "pattern": "^[^\\0]*$"
+          }
+        },
+        "cwd": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8192,
+          "pattern": "^[^\\0]+$"
+        },
+        "env": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "fromEnv": {
+                "type": "string",
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$"
+              }
+            },
+            "required": [
+              "fromEnv"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "command"
+      ],
+      "additionalProperties": false
+    },
+    "limits": {
+      "default": {
+        "maxWallTimeMs": 5000,
+        "maxOutputBytes": 1048576
+      },
+      "type": "object",
+      "properties": {
+        "maxWallTimeMs": {
+          "default": 5000,
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 30000
+        },
+        "maxOutputBytes": {
+          "default": 1048576,
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 4194304
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "transport",
+    "protocolVersion",
+    "target"
+  ],
+  "additionalProperties": false
+}

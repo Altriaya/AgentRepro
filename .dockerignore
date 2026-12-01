@@ -1,0 +1,15 @@
+**
+!package.json
+!package-lock.json
+!tsconfig.json
+!src/
+!src/**/
+!src/**/*.ts
+!fixtures/
+!fixtures/mcp-server.mjs
+!container/
+!container/Dockerfile
+!container/Inspector.Dockerfile
+!container/inspector/
+!container/inspector/package.json
+!container/inspector/package-lock.json

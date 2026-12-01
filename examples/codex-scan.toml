@@ -1,0 +1,7 @@
+[mcp_servers.agentrepro-demo]
+command = "node"
+args = ["fixtures/mcp-server.mjs", "stdout-noise"]
+
+[mcp_servers.node-entrypoint-preview]
+command = "node"
+args = ["fixtures/missing-node-entrypoint.mjs"]

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1",
+  "transport": "stdio",
+  "protocolVersion": "2025-11-25",
+  "target": {
+    "command": "node",
+    "args": ["fixtures/mcp-server.mjs", "healthy"],
+    "cwd": "..",
+    "env": {}
+  },
+  "limits": { "maxWallTimeMs": 5000, "maxOutputBytes": 1048576 }
+}
